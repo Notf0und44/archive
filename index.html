@@ -8,65 +8,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-  <style>
-    :root { --bg:#252226; --paper:#f4efe5; --ink:#35332e; --muted:#aaa69c; --accent:#c7a895; }
-    * { box-sizing:border-box; }
-    body {
-      margin:0; min-height:100vh; padding:32px 18px;
-      display:grid; place-items:center; color:#eee9df;
-      background:
-        radial-gradient(ellipse at 50% 0%, #55444c 0%, #332c32 42%, transparent 76%),
-        radial-gradient(ellipse at 100% 100%, #393039 0%, transparent 55%),
-        var(--bg);
-      font-family:"DM Sans",sans-serif;
-    }
-    .wrap { width:min(100%, 680px); text-align:center; }
-    .eyebrow { color:var(--accent); letter-spacing:.22em; text-transform:uppercase; font-size:10px; margin-bottom:22px; }
-    .intro { color:#c7c1b6; font-size:14px; line-height:1.8; margin:0 0 28px; }
-    .envelope-button {
-      border:1px solid #756b5c; background:transparent; color:#eee9df;
-      border-radius:4px; padding:15px 25px; cursor:pointer;
-      letter-spacing:.12em; text-transform:uppercase; font-size:11px;
-      transition:.25s ease;
-    }
-    .envelope-button:hover { background:#eee9df; color:#242521; transform:translateY(-2px); }
-    .music { display:none; margin:22px auto 0; width:min(100%,360px); text-align:left; }
-    .music.show { display:block; animation:appear .6s ease both; }
-    .music-label { color:#c7c1b6; font-size:11px; letter-spacing:.08em; margin:0 0 9px; }
-    .music iframe { display:block; width:100%; aspect-ratio:16/9; border:0; border-radius:5px; }
-    .letter {
-      display:none; margin:30px auto 0; padding:clamp(28px,6vw,54px);
-      background:var(--paper); color:var(--ink); text-align:left;
-      box-shadow:0 24px 80px #0008; border-radius:3px;
-      animation:appear .8s ease both;
-    }
-    .letter.show { display:block; }
-    @keyframes appear { from {opacity:0; transform:translateY(14px);} to {opacity:1; transform:translateY(0);} }
-    .letter-top { font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:#9b866b; margin-bottom:24px; }
-    h1 { font:500 clamp(28px,6vw,39px)/1.2 "Playfair Display",serif; margin:0 0 22px; }
-    .letter p { font:400 15px/1.7 "DM Sans",sans-serif; margin:0 0 13px; white-space:normal; }
-    .signoff { margin-top:22px !important; font:italic 19px "Playfair Display",serif !important; color:#806d55; }
-    .footer { color:#817d73; font-size:10px; letter-spacing:.12em; margin-top:28px; text-transform:uppercase; }
-    @media(max-width:480px) {
-      body { padding:25px 14px; }
-      .letter { padding:28px 23px; }
-      .letter p { font-size:14px; line-height:1.7; }
-    }
-    @media print {
-      body { background:white; color:black; display:block; }
-      .eyebrow,.intro,.envelope-button,.footer { display:none !important; }
-      .letter { display:block !important; box-shadow:none; margin:0; }
-    }
-  </style>
+  <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
   <main class="wrap">
     <div class="eyebrow">A little note</div>
     <button class="envelope-button" id="openLetter" type="button">Open letter&nbsp; ↗</button>
 
+    <div class="envelope-scene" id="envelopeScene" aria-hidden="true" hidden>
+      <div class="envelope">
+        <div class="envelope-back"></div>
+        <div class="envelope-paper">For you</div>
+        <div class="envelope-fold envelope-fold-left"></div>
+        <div class="envelope-fold envelope-fold-right"></div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+      </div>
+    </div>
+
     <section class="music" id="music" aria-label="Musik pengiring">
-      <p class="music-label">♫ Now playing · Nadhif Basalamah — kota ini tak sama tanpamu</p>
+      <p class="music-label">♫ Video &amp; backsound</p>
       <div id="player"></div>
+      <p class="media-status" id="mediaStatus" role="status" aria-live="polite" hidden></p>
     </section>
 
     <article class="letter" id="letter" aria-hidden="true">
@@ -95,20 +58,78 @@
   <script>
     const button = document.getElementById("openLetter");
     const letter = document.getElementById("letter");
-    button.addEventListener("click", () => {
+    const scene = document.getElementById("envelopeScene");
+    const flap = document.querySelector(".envelope-flap");
+    const paper = document.querySelector(".envelope-paper");
+    const envelope = document.querySelector(".envelope");
+    const wrap = document.querySelector(".wrap");
+    const music = document.getElementById("music");
+    const player = document.getElementById("player");
+    const mediaStatus = document.getElementById("mediaStatus");
+
+    function revealLetter() {
       letter.classList.add("show");
       letter.setAttribute("aria-hidden", "false");
-      document.getElementById("music").classList.add("show");
-
-      // Putar video resmi melalui pemutar YouTube setelah tombol diklik.
-      document.getElementById("player").innerHTML =
-        '<iframe src="https://www.youtube.com/embed/grp6FCnioMM?autoplay=1&playsinline=1&rel=0" ' +
-        'title="Nadhif Basalamah - kota ini tak sama tanpamu" ' +
-        'referrerpolicy="origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-
-      button.textContent = "Letter opened ✓";
-      button.disabled = true;
       setTimeout(() => letter.scrollIntoView({ behavior: "smooth", block: "start" }), 250);
+    }
+
+    function startMusic() {
+      music.classList.add("show");
+    }
+
+    function playLocalVideo() {
+      const video = document.createElement("video");
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "auto";
+      video.src = "Videos/lagu.mp4";
+      player.replaceChildren(video);
+
+      video.play().catch((error) => {
+        mediaStatus.textContent = error.name === "NotAllowedError"
+          ? "Autoplay diblokir browser. Tekan Play untuk memulai."
+          : "Video tidak dapat diputar. Periksa file Videos/lagu.mp4.";
+        mediaStatus.hidden = false;
+      });
+    }
+
+    button.addEventListener("click", () => {
+      button.disabled = true;
+      button.textContent = "Opening letter…";
+      scene.hidden = false;
+      playLocalVideo();
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        scene.hidden = true;
+        wrap.classList.add("is-transitioning", "is-opened");
+        revealLetter();
+        startMusic();
+        button.textContent = "Letter opened ✓";
+        return;
+      }
+
+      flap.addEventListener("animationend", (event) => {
+        if (event.animationName === "flap-open") scene.classList.add("paper-emerging");
+      }, { once: true });
+
+      paper.addEventListener("animationend", (event) => {
+        if (event.animationName !== "paper-rise") return;
+        const finishZoom = (zoomEvent) => {
+          if (zoomEvent.target !== envelope || zoomEvent.animationName !== "envelope-zoom") return;
+          envelope.removeEventListener("animationend", finishZoom);
+          scene.hidden = true;
+          wrap.classList.add("is-opened");
+          revealLetter();
+          startMusic();
+          button.textContent = "Letter opened ✓";
+        };
+        envelope.addEventListener("animationend", finishZoom);
+
+        wrap.classList.add("is-transitioning");
+        scene.classList.add("is-zooming");
+      }, { once: true });
+
+      scene.classList.add("is-visible");
     });
   </script>
 </body>
