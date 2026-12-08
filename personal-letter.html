@@ -3,18 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#171817">
+  <meta name="theme-color" content="#252226">
   <title>A Little Letter for You</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#171817; --paper:#f4efe5; --ink:#35332e; --muted:#aaa69c; --accent:#b99b76; }
+    :root { --bg:#252226; --paper:#f4efe5; --ink:#35332e; --muted:#aaa69c; --accent:#c7a895; }
     * { box-sizing:border-box; }
     body {
       margin:0; min-height:100vh; padding:32px 18px;
       display:grid; place-items:center; color:#eee9df;
-      background:radial-gradient(ellipse at 50% 0%, #34352f 0%, var(--bg) 62%);
+      background:
+        radial-gradient(ellipse at 50% 0%, #55444c 0%, #332c32 42%, transparent 76%),
+        radial-gradient(ellipse at 100% 100%, #393039 0%, transparent 55%),
+        var(--bg);
       font-family:"DM Sans",sans-serif;
     }
     .wrap { width:min(100%, 680px); text-align:center; }
@@ -39,15 +42,15 @@
     }
     .letter.show { display:block; }
     @keyframes appear { from {opacity:0; transform:translateY(14px);} to {opacity:1; transform:translateY(0);} }
-    .letter-top { font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:#9b866b; margin-bottom:32px; }
-    h1 { font:500 clamp(28px,6vw,39px)/1.2 "Playfair Display",serif; margin:0 0 30px; }
-    .letter p { font:400 15px/1.95 "DM Sans",sans-serif; margin:0 0 19px; white-space:normal; }
-    .signoff { margin-top:34px !important; font:italic 19px "Playfair Display",serif !important; color:#806d55; }
+    .letter-top { font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:#9b866b; margin-bottom:24px; }
+    h1 { font:500 clamp(28px,6vw,39px)/1.2 "Playfair Display",serif; margin:0 0 22px; }
+    .letter p { font:400 15px/1.7 "DM Sans",sans-serif; margin:0 0 13px; white-space:normal; }
+    .signoff { margin-top:22px !important; font:italic 19px "Playfair Display",serif !important; color:#806d55; }
     .footer { color:#817d73; font-size:10px; letter-spacing:.12em; margin-top:28px; text-transform:uppercase; }
     @media(max-width:480px) {
       body { padding:25px 14px; }
       .letter { padding:28px 23px; }
-      .letter p { font-size:14px; line-height:1.9; }
+      .letter p { font-size:14px; line-height:1.7; }
     }
     @media print {
       body { background:white; color:black; display:block; }
@@ -59,7 +62,6 @@
 <body>
   <main class="wrap">
     <div class="eyebrow">A little note</div>
-    <p class="intro">Ada sesuatu yang ingin aku sampaikan.<br>Luangkan sedikit waktu untuk membacanya, ya.</p>
     <button class="envelope-button" id="openLetter" type="button">Open letter&nbsp; ↗</button>
 
     <section class="music" id="music" aria-label="Musik pengiring">
@@ -69,29 +71,25 @@
 
     <article class="letter" id="letter" aria-hidden="true">
       <div class="letter-top">A letter for you</div>
-      <h1>Hai, kamu.</h1>
+      
 
-      <p>Hai, mungkin kamu udah tahu ini dari aku. Aku cuma pengen titip sesuatu kecil buat kamu.</p>
+      <p>Hai Isna, apakabar? mungkin kamu udah tahu ini dari aku. Aku cuma pengen titip sesuatu kecil buat kamu.</p>
 
-      <p>Aku nggak tahu setelah ini kita masih bakal punya kesempatan buat ketemu atau nggak, dan mungkin enggak. Jadi, sebelum semuanya makin jauh, aku pengen pamit lewat cara sederhana ini.</p>
+      <p>Aku nggak tau setelah ini kita masih bakal punya kesempatan buat ketemu atau nggak, dan mungkin enggak. Jadi, sebelum semuanya makin jauh, aku pengen pamit lewat cara sederhana ini.</p>
 
-      <p>Kalau kamu nerima ini, mungkin aku udah nggak ada di tempat yang dulu sering aku ceritain ke kamu.</p>
+      <p>Kalau kamu nerima ini, mungkin aku udah nggak ada di tempat yang dulu sering aku ceritain ke kamu. Aku milih buat ninggalin kota ini dan semua kenangan yang ada.</p>
 
-      <p>Aku milih buat ninggalin kota ini dan semua kenangan yang ada. Aku mutusin buat ambil kesempatan baru di tempat lain.</p>
+      <p>Aku mutusin buat ambil kesempatan baru di tempat lain. Ada ungkapan yang bilang, “kalau waktu nggak mampu menghapus seseorang, mungkin jarak perlu mengambil alih tugasnya.” Mungkin sekarang saatnya aku nyoba itu.</p>
 
-      <p>Ada ungkapan yang bilang, kalau waktu nggak mampu menghapus seseorang, mungkin jarak perlu mengambil alih tugasnya. Mungkin sekarang saatnya aku nyoba itu.</p>
+      <p>Aku tau sekarang kamu udah nemuin orang baru, dan aku ikut seneng. Jangan salah paham soal pemberian ini, ya. Nggak ada maksud buat ganggu hubungan kalian atau berharap apa-apa. Aku cuma pengen pamit baik-baik dan ngucapin makasih karena dulu kamu pernah jadi bagian dari perjalanan aku.</p>
 
-      <p>Aku tau sekarang kamu udah nemuin orang baru, dan aku ikut senang. Jangan salah paham soal pemberian ini, ya. Nggak ada maksud buat ganggu hubungan kalian atau berharap apa-apa. Aku cuma pengen pamit baik-baik dan ngucapin makasih karena dulu kamu pernah jadi bagian dari perjalanan aku.</p>
+      <p>Aku juga minta maaf buat semua hal yang mungkin pernah bikin kamu kecewa atau terluka selama kenal sama aku. Mungkin ada beberapa hal yang nggak sempet buat  aku perbaiki, tapi aku harap kamu bisa maafin segala kekurangan aku.</p>
 
-      <p>Aku juga minta maaf buat semua hal yang mungkin pernah bikin kamu kecewa atau terluka selama kenal sama aku.</p>
+      <p>Semoga kamu selalu bahagia, ya. Makasih pernah jadi bagian dari perjalanan aku. Mangatss kerjanya sama Tuton nya ya kakk :v .</p>
 
-      <p>Mungkin ada beberapa hal yang nggak sempat aku perbaiki, tapi aku harap kamu bisa maafin segala kekurangan aku.</p>
-
-      <p>Semoga kamu bahagia, ya. Terima kasih pernah jadi bagian dari perjalanan aku. Mangatss kerjanya sama Tuton-nya, kakk.</p>
-
-      <p class="signoff">Take care, wherever life takes you.</p>
+      <p class="signoff">Take care, wherever life takes you</p>
     </article>
-    <div class="footer">— sent with kindness —</div>
+    <div class="footer">— From a familiar stranger. —</div>
   </main>
 
   <script>
@@ -106,7 +104,7 @@
       document.getElementById("player").innerHTML =
         '<iframe src="https://www.youtube.com/embed/grp6FCnioMM?autoplay=1&playsinline=1&rel=0" ' +
         'title="Nadhif Basalamah - kota ini tak sama tanpamu" ' +
-        'allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+        'referrerpolicy="origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
 
       button.textContent = "Letter opened ✓";
       button.disabled = true;
