@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#252226">
   <title>A Little Letter for You</title>
+  <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
@@ -12,7 +13,7 @@
 </head>
 <body>
   <main class="wrap">
-    <div class="eyebrow">A little note</div>
+    <div class="eyebrow">A Little Letter for You</div>
     <button class="envelope-button" id="openLetter" type="button">Open letter&nbsp; ↗</button>
 
     <div class="envelope-scene" id="envelopeScene" aria-hidden="true" hidden>
@@ -27,32 +28,31 @@
     </div>
 
     <section class="music" id="music" aria-label="Musik pengiring">
-      <p class="music-label">♫ Video &amp; backsound</p>
+      <p class="music-label">♫ Nadhif Basalamah — kota ini tak sama tanpamu</p>
       <div id="player"></div>
       <p class="media-status" id="mediaStatus" role="status" aria-live="polite" hidden></p>
     </section>
 
     <article class="letter" id="letter" aria-hidden="true">
-      <div class="letter-top">A letter for you</div>
       
 
-      <p>Hai Isna, apakabar? mungkin kamu udah tahu ini dari aku. Aku cuma pengen titip sesuatu kecil buat kamu.</p>
+      <p>Hai Isnaa, apakabar? waktu kamu buka ini mungkin kamu udah tahu ini dari siapa ehehe (maap alay :v). Aku cuma mau ngomong sesuatu sama kamu.</p>
 
-      <p>Aku nggak tau setelah ini kita masih bakal punya kesempatan buat ketemu atau nggak, dan mungkin enggak. Jadi, sebelum semuanya makin jauh, aku pengen pamit lewat cara sederhana ini.</p>
+      <p>Aku nggak tau setelah ini kita masih  punya kesempatan buat ketemu atau nggak, dan mungkin enggak. Jadi, sebelum semuanya makin jauh, aku pengen pamit lewat cara sederhana ini.</p>
 
       <p>Kalau kamu nerima ini, mungkin aku udah nggak ada di tempat yang dulu sering aku ceritain ke kamu. Aku milih buat ninggalin kota ini dan semua kenangan yang ada.</p>
 
-      <p>Aku mutusin buat ambil kesempatan baru di tempat lain. Ada ungkapan yang bilang, “kalau waktu nggak mampu menghapus seseorang, mungkin jarak perlu mengambil alih tugasnya.” Mungkin sekarang saatnya aku nyoba itu.</p>
+      <p>Aku mutusin buat ambil kesempatan baru di tempat lain. Ada ungkapan yang bilang, “kalau waktu nggak mampu menghapus seseorang, mungkin jarak perlu mengambil alih tugasnya.” Dan mungkin sekarang saatnya aku nyoba itu.</p>
 
-      <p>Aku tau sekarang kamu udah nemuin orang baru, dan aku ikut seneng. Jangan salah paham soal pemberian ini, ya. Nggak ada maksud buat ganggu hubungan kalian atau berharap apa-apa. Aku cuma pengen pamit baik-baik dan ngucapin makasih karena dulu kamu pernah jadi bagian dari perjalanan aku.</p>
+      <p>Aku tau sekarang kamu udah nemuin orang baru, dan aku ikut seneng. Jangan salah paham soal ini yak wkwkwk. Aku nggak ada maksud buat ganggu hubungan kalian atau berharap apa-apa. Aku cuma pengen pamit baik-baik dan ngucapin makasih karena dulu kamu pernah jadi bagian dari perjalanan aku.</p>
 
       <p>Aku juga minta maaf buat semua hal yang mungkin pernah bikin kamu kecewa atau terluka selama kenal sama aku. Mungkin ada beberapa hal yang nggak sempet buat  aku perbaiki, tapi aku harap kamu bisa maafin segala kekurangan aku.</p>
 
       <p>Semoga kamu selalu bahagia, ya. Makasih pernah jadi bagian dari perjalanan aku. Mangatss kerjanya sama Tuton nya ya kakk :v .</p>
 
       <p class="signoff">Take care, wherever life takes you</p>
+      <div class="footer">— From a familiar stranger. —</div>
     </article>
-    <div class="footer">— From a familiar stranger. —</div>
   </main>
 
   <script>
@@ -79,9 +79,12 @@
 
     function playLocalVideo() {
       const video = document.createElement("video");
-      video.controls = true;
+      video.controls = false;
       video.playsInline = true;
+      video.setAttribute("webkit-playsinline", "");
       video.preload = "auto";
+      video.disablePictureInPicture = true;
+      video.disableRemotePlayback = true;
       video.src = "Videos/lagu.mp4";
       player.replaceChildren(video);
 
